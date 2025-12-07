@@ -1,0 +1,417 @@
+{
+  "Data": [
+    {
+      "id": 1,
+      "book_name": "The Midnight Library",
+      "author_name": "Matt Haig",
+      "status": "available",
+      "rank": 3.7,
+      "list": true,
+      "type": "popular",
+      "category": "Fantasy"
+    },
+    {
+      "id": 2,
+      "book_name": "Atomic Habits",
+      "author_name": "James Clear",
+      "status": "available",
+      "rank": 4.9,
+      "list": true,
+      "type": "popular",
+      "category": "Non-fiction"
+    },
+    {
+      "id": 3,
+      "book_name": "Dune",
+      "author_name": "Frank Herbert",
+      "status": "not available",
+      "rank": 2.1,
+      "list": false,
+      "type": "popular",
+      "category": "Science Fiction"
+    },
+    {
+      "id": 4,
+      "book_name": "Project Hail Mary",
+      "author_name": "Andy Weir",
+      "status": "available",
+      "rank": 4.5,
+      "list": false,
+      "type": "new release",
+      "category": "Science Fiction"
+    },
+    {
+      "id": 5,
+      "book_name": "The Silent Patient",
+      "author_name": "Alex Michaelides",
+      "status": "available",
+      "rank": 3.2,
+      "list": true,
+      "type": "popular",
+      "category": "Thriller"
+    },
+    {
+      "id": 6,
+      "book_name": "Sapiens: A Brief History of Humankind",
+      "author_name": "Yuval Noah Harari",
+      "status": "available",
+      "rank": 5.0,
+      "list": false,
+      "type": "popular",
+      "category": "Non-fiction"
+    },
+    {
+      "id": 7,
+      "book_name": "Circe",
+      "author_name": "Madeline Miller",
+      "status": "not available",
+      "rank": 2.8,
+      "list": false,
+      "type": "popular",
+      "category": "Fantasy"
+    },
+    {
+      "id": 8,
+      "book_name": "The Vanishing Half",
+      "author_name": "Brit Bennett",
+      "status": "available",
+      "rank": 4.1,
+      "list": true,
+      "type": "new release",
+      "category": "Literary Fiction"
+    },
+    {
+      "id": 9,
+      "book_name": "Where the Crawdads Sing",
+      "author_name": "Delia Owens",
+      "status": "available",
+      "rank": 3.9,
+      "list": false,
+      "type": "popular",
+      "category": "Mystery"
+    },
+    {
+      "id": 10,
+      "book_name": "Educated",
+      "author_name": "Tara Westover",
+      "status": "not available",
+      "rank": 1.5,
+      "list": true,
+      "type": "popular",
+      "category": "Memoir"
+    },
+    {
+      "id": 11,
+      "book_name": "The Alchemist",
+      "author_name": "Paulo Coelho",
+      "status": "available",
+      "rank": 4.0,
+      "list": false,
+      "type": "popular",
+      "category": "Adventure fiction"
+    },
+    {
+      "id": 12,
+      "book_name": "Gone Girl",
+      "author_name": "Gillian Flynn",
+      "status": "available",
+      "rank": 3.0,
+      "list": true,
+      "type": "popular",
+      "category": "Thriller"
+    },
+    {
+      "id": 13,
+      "book_name": "The Great Gatsby",
+      "author_name": "F. Scott Fitzgerald",
+      "status": "not available",
+      "rank": 2.5,
+      "list": false,
+      "type": "popular",
+      "category": "Classic"
+    },
+    {
+      "id": 14,
+      "book_name": "Becoming",
+      "author_name": "Michelle Obama",
+      "status": "available",
+      "rank": 4.7,
+      "list": true,
+      "type": "new release",
+      "category": "Memoir"
+    },
+    {
+      "id": 15,
+      "book_name": "The Martian",
+      "author_name": "Andy Weir",
+      "status": "available",
+      "rank": 4.3,
+      "list": false,
+      "type": "popular",
+      "category": "Science Fiction"
+    },
+    {
+      "id": 16,
+      "book_name": "A Shadow in the Ember",
+      "author_name": "Jennifer L. Armentrout",
+      "status": "available",
+      "rank": 4.8,
+      "list": true,
+      "type": "new release",
+      "category": "Fantasy"
+    },
+    {
+      "id": 17,
+      "book_name": "The Guest List",
+      "author_name": "Lucy Fokley",
+      "status": "not available",
+      "rank": 3.5,
+      "list": false,
+      "type": "popular",
+      "category": "Mystery"
+    },
+    {
+      "id": 18,
+      "book_name": "Verity",
+      "author_name": "Colleen Hoover",
+      "status": "available",
+      "rank": 4.2,
+      "list": true,
+      "type": "popular",
+      "category": "Thriller"
+    },
+    {
+      "id": 19,
+      "book_name": "Mexican Gothic",
+      "author_name": "Silvia Moreno-Garcia",
+      "status": "available",
+      "rank": 3.0,
+      "list": false,
+      "type": "new release",
+      "category": "Horror"
+    },
+    {
+      "id": 20,
+      "book_name": "The Henna Artist",
+      "author_name": " Alka Joshi",
+      "status": "available",
+      "rank": 4.0,
+      "list": true,
+      "type": "popular",
+      "category": "Historical Fiction"
+    },
+    {
+      "id": 21,
+      "book_name": "Recursion",
+      "author_name": "Blake Crouch",
+      "status": "not available",
+      "rank": 4.6,
+      "list": false,
+      "type": "popular",
+      "category": "Science Fiction"
+    },
+    {
+      "id": 22,
+      "book_name": "The Four Winds",
+      "author_name": "Kristin Hannah",
+      "status": "available",
+      "rank": 3.8,
+      "list": true,
+      "type": "new release",
+      "category": "Historical Fiction"
+    },
+    {
+      "id": 23,
+      "book_name": "The Institute",
+      "author_name": "Stephen King",
+      "status": "available",
+      "rank": 4.1,
+      "list": false,
+      "type": "popular",
+      "category": "Horror"
+    },
+    {
+      "id": 24,
+      "book_name": "The Seven Husbands of Evelyn Hugo",
+      "author_name": "Taylor Jenkins Reid",
+      "status": "available",
+      "rank": 4.9,
+      "list": true,
+      "type": "popular",
+      "category": "Literary Fiction"
+    },
+    {
+      "id": 25,
+      "book_name": "The Nightingale",
+      "author_name": "Kristin Hannah",
+      "status": "not available",
+      "rank": 3.6,
+      "list": false,
+      "type": "popular",
+      "category": "Historical Fiction"
+    },
+    {
+      "id": 26,
+      "book_name": "Piranesi",
+      "author_name": "Susanna Clarke",
+      "status": "available",
+      "rank": 4.4,
+      "list": true,
+      "type": "new release",
+      "category": "Fantasy"
+    },
+    {
+      "id": 27,
+      "book_name": "The Maidens",
+      "author_name": "Alex Michaelides",
+      "status": "available",
+      "rank": 3.1,
+      "list": false,
+      "type": "new release",
+      "category": "Mystery"
+    },
+    {
+      "id": 28,
+      "book_name": "The Plot",
+      "author_name": "Jean Hanff Korelitz",
+      "status": "available",
+      "rank": 4.0,
+      "list": true,
+      "type": "popular",
+      "category": "Thriller"
+    },
+    {
+      "id": 29,
+      "book_name": "My Heart Is a Chainsaw",
+      "author_name": "Stephen Graham Jones",
+      "status": "not available",
+      "rank": 2.9,
+      "list": false,
+      "type": "new release",
+      "category": "Horror"
+    },
+    {
+      "id": 30,
+      "book_name": "The Lincoln Highway",
+      "author_name": "Amor Towles",
+      "status": "available",
+      "rank": 4.7,
+      "list": true,
+      "type": "new release",
+      "category": "Adventure fiction"
+    },
+    {
+      "id": 31,
+      "book_name": "Fairy Tale",
+      "author_name": "Stephen King",
+      "status": "available",
+      "rank": 4.5,
+      "list": false,
+      "type": "new release",
+      "category": "Fantasy"
+    },
+    {
+      "id": 32,
+      "book_name": "The Last Thing He Told Me",
+      "author_name": "Laura Dave",
+      "status": "available",
+      "rank": 3.9,
+      "list": true,
+      "type": "popular",
+      "category": "Mystery"
+    },
+    {
+      "id": 33,
+      "book_name": "The Push",
+      "author_name": "Ashley Audrain",
+      "status": "not available",
+      "rank": 3.3,
+      "list": false,
+      "type": "popular",
+      "category": "Thriller"
+    },
+    {
+      "id": 34,
+      "book_name": "The Only Good Indians",
+      "author_name": "Stephen Graham Jones",
+      "status": "available",
+      "rank": 2.7,
+      "list": true,
+      "type": "popular",
+      "category": "Horror"
+    },
+    {
+      "id": 35,
+      "book_name": "Cloud Cuckoo Land",
+      "author_name": "Anthony Doerr",
+      "status": "available",
+      "rank": 4.6,
+      "list": false,
+      "type": "new release",
+      "category": "Literary Fiction"
+    },
+    {
+      "id": 36,
+      "book_name": "The Midnight Lie",
+      "author_name": "Marie Rutkoski",
+      "status": "available",
+      "rank": 3.4,
+      "list": true,
+      "type": "popular",
+      "category": "Fantasy"
+    },
+    {
+      "id": 37,
+      "book_name": "The Sanatorium",
+      "author_name": "Sarah Pearse",
+      "status": "not available",
+      "rank": 2.2,
+      "list": false,
+      "type": "new release",
+      "category": "Mystery"
+    },
+    {
+      "id": 38,
+      "book_name": "Rock Paper Scissors",
+      "author_name": "Alice Feeney",
+      "status": "available",
+      "rank": 4.0,
+      "list": true,
+      "type": "popular",
+      "category": "Thriller"
+    },
+    {
+      "id": 39,
+      "book_name": "The Southern Book Club's Guide to Slaying Vampires",
+      "author_name": "Grady Hendrix",
+      "status": "available",
+      "rank": 3.8,
+      "list": false,
+      "type": "popular",
+      "category": "Horror"
+    },
+    {
+      "id": 40,
+      "book_name": "Mexican Gothic",
+      "author_name": "Silvia Moreno-Garcia",
+      "status": "available",
+      "rank": 3.0,
+      "list": true,
+      "type": "popular",
+      "category": "Horror"
+    }
+  ],
+  "category": [
+    "Fantasy",
+    "Non-fiction",
+    "Science Fiction",
+    "Thriller",
+    "Literary Fiction",
+    "Mystery",
+    "Memoir",
+    "Adventure fiction",
+    "Classic",
+    "Horror",
+    "Historical Fiction"
+  ]
+}
