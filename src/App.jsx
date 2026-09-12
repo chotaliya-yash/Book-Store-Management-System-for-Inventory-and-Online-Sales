@@ -1,231 +1,121 @@
 import React from "react";
 import {
-  createBrowserRouter,
-  createRoutesFromElements,
+  BrowserRouter,
+  Routes,
   Route,
-  RouterProvider,
+  Navigate,
+  NavLink,
+  Outlet,
 } from "react-router-dom";
 
-import RootLayout from "./Layout/RootLayout";
-import Home from "./components/Home";
-import Setting from "./components/Setting";
-import NotFound from "./components/NotFound";
-import Catelog from "./components/Catelog";
-import Aiibook, {
-  catelogDataLoader,
-  newReleaseDataLoader,
-  popularDataLoader,
-} from "./components/Aiibook";
-import CategoryLayout from "./Layout/CategoryLayout";
-import Showbook from "./components/Showbook";
-import Showbookcate, { popularCategoryLoader } from "./components/showbookcate";
-import Newbookadd from "./components/Newbookadd";
-import SaveLayout from "./Layout/SaveLayout";
-import Log_in from "./components/Log_in";
-import Signin from "./components/Signin";
-import Profile from "./components/Profile";
-import BookDescription from "./Layout/BookDescription";
-import SearchBar from "./Layout/SearchBar";
-import BasketLayout from "./Layout/BasketLayout";
+// Component Imports (Update paths based on your folder structure)
+import AuthLogin from "./components/AuthLogin";
+import AuthSignup from "./components/AuthSignup";
+import AdminCreateProduct from "./page/AdminCreateProduct";
+import AdminProductList from "./page/AdminProductList";
+import AdminUpdateProduct from "./page/AdminUpdateProduct";
+import UserLayout from "./Layout/UserLayout";
+import AdminLayout from "./Layout/AdminLayout";
+import UserLogin from "./page/UserLogin";
+import UserHome from "./page/UserHome";
+import ShoppingCart from "./page/ShoppingCart";
+import Categories from "./page/Categories";
+import EmployeeManagement from "./components/EmployeeManagement";
+import CustomerOrderPage from "./page/CustomerOrderPage";
+import OrderPreparePage from "./page/OrderPreparePage";
+import Dashboard from "./page/Dashboard";
+import DeliveryPage from "./page/DeliveryPage";
+import ProductDetails from "./page/ProductDetails";
+import ExpenseManagement from "./page/ExpenseManagement";
+import AdminReviewManager from "./page/AdminReviewManager";
 
-// ✅ Import the separate ProtectedRoute
-import ProtectedRoute from "./components/ProtectedRoute";
-import Order from "./components/Order";
-import ViewBillLayout from "./Layout/ViewBillLayout";
-import EditProfile from "./Layout/EditProfile";
-import BookPage from "./components/bookpage";
-import AdminRootlayout from "./Layout/AdminRootlayout";
-import AdminDashboard from "./Layout/AdminDashboard";
-import ManageBooks from "./Layout/ManageBooks";
-import AdminLog_in from "./components/AdminLog_in";
-import AdminSignin from "./components/AdminSignin";
-// ✅ Import AdminProtectedRoute
-import AdminProtectedRoute from "./components/AdminProtectedRoute";
-import EditBook from "./components/EditBook";
-import ManagerUser from "./Layout/ManagerUser";
-import OrderSection from "./Layout/OrderSection";
-import ManageStock from "./Layout/ManageStock";
-import AdminProfile from "./Layout/AdminProfile";
-import AdminReviews from "./Layout/AdminReviews";
+const RoleDashboard = ["SUPERVISOR"];
+const RoleReviews = ["SUPERVISOR", "MANAGER"];
+const RoleProduct = ["SUPERVISOR", "MANAGER"];
+const RoleEmployee = ["SUPERVISOR"];
+const RoleCategories = ["SUPERVISOR", "MANAGER"];
+const RolePACKAGE = ["PACKAGEWORKERS"];
+const RoleDELIVERYWORKERS = ["DELIVERYWORKERS"];
+const RoleExpense = ["ACCOUNTANT", "SUPERVISOR"];
+const AuthRole = [
+  "SUPERVISOR",
+  "MANAGER",
+  "DELIVERYWORKERS",
+  "PACKAGEWORKERS",
+  "ACCOUNTANT",
+];
 
-const App = () => {
-  const router = createBrowserRouter(
-    createRoutesFromElements(
-      <>
-        <Route path="/" element={<RootLayout />}>
-          <Route index element={<Home />} />
-
-          {/* Catelog Routes */}
-          <Route
-            path="catelog"
-            element={
-              <ProtectedRoute>
-                <Catelog />
-              </ProtectedRoute>
-            }
-          >
-            <Route index element={<Aiibook />} loader={catelogDataLoader} />
-            <Route
-              path="aii"
-              element={<Aiibook />}
-              loader={catelogDataLoader}
-            />
-            <Route
-              path="newrelease"
-              element={<Aiibook />}
-              loader={newReleaseDataLoader}
-            />
-            <Route
-              path="popular"
-              element={<Aiibook />}
-              loader={popularDataLoader}
-            />
-          </Route>
-
-          {/* Category Routes */}
-          <Route
-            path="category"
-            element={
-              <ProtectedRoute>
-                <CategoryLayout />
-              </ProtectedRoute>
-            }
-          >
-            <Route
-              index
-              element={<Showbookcate />}
-              loader={popularCategoryLoader}
-            />
-            <Route
-              path=":name"
-              element={
-                <ProtectedRoute>
-                  <Showbook />
-                </ProtectedRoute>
-              }
-            />
-          </Route>
-
-          {/* Protected Pages */}
-          <Route
-            path="save"
-            element={
-              <ProtectedRoute>
-                <SaveLayout />
-              </ProtectedRoute>
-            }
-          />
-          <Route
-            path="basket"
-            element={
-              <ProtectedRoute>
-                <BasketLayout />
-              </ProtectedRoute>
-            }
-          />
-          {/* profile */}
-          <Route
-            path="profile"
-            element={
-              <ProtectedRoute>
-                <Profile />
-              </ProtectedRoute>
-            }
-          >
-            <Route
-              path=":type"
-              element={
-                <ProtectedRoute>
-                  <Order />
-                </ProtectedRoute>
-              }
-            ></Route>
-          </Route>
-
-          <Route
-            path="editprofile"
-            element={
-              <ProtectedRoute>
-                <EditProfile />
-              </ProtectedRoute>
-            }
-          />
-          <Route
-            path="setting"
-            element={
-              <ProtectedRoute>
-                <Setting />
-              </ProtectedRoute>
-            }
-          />
-          
-
-          {/* Public Pages */}
-          <Route
-            path="bookdescription/:id"
-            element={
-              <ProtectedRoute>
-                <BookDescription />
-              </ProtectedRoute>
-            }
-          />
-          <Route
-            path="viewbill/:refId"
-            element={
-              <ProtectedRoute>
-                <ViewBillLayout />
-              </ProtectedRoute>
-            }
-          />
-          <Route path="login" element={<Log_in />} />
-          <Route path="signin" element={<Signin />} />
-          <Route
-            path="search"
-            element={
-              <ProtectedRoute>
-                <SearchBar />
-              </ProtectedRoute>
-            }
-          />
-
-          {/* 404 Page */}
-          <Route path="*" element={<NotFound />} />
-        </Route>
-        <Route path="/admin/login" element={<AdminLog_in />} />
-        <Route path="/admin/signin" element={<AdminSignin />} />
-
-        <Route
-          path="/admin/"
-          element={
-            <AdminProtectedRoute>
-              <AdminRootlayout />
-            </AdminProtectedRoute>
-          }
-        >
-          <Route index element={<AdminProtectedRoute><AdminDashboard /></AdminProtectedRoute>} />
-          <Route path="managerbook" element={<AdminProtectedRoute><ManageBooks /></AdminProtectedRoute>} />
-          <Route path="managerusers" element={<AdminProtectedRoute><ManagerUser /></AdminProtectedRoute>} />
-          <Route path="ordersection" element={<AdminProtectedRoute><OrderSection /></AdminProtectedRoute>} />
-          <Route path="managestock" element={<AdminProtectedRoute><ManageStock /></AdminProtectedRoute>} />
-          <Route path="profile" element={<AdminProtectedRoute><AdminProfile /></AdminProtectedRoute>} />
-          <Route
-            path="newbook"
-            element={
-              <AdminProtectedRoute>
-                <Newbookadd />
-              </AdminProtectedRoute>
-            }
-          />
-          <Route path="/admin/reviews" element={<AdminProtectedRoute><AdminReviews /></AdminProtectedRoute>} />
-          <Route path="details/:id" element={<BookPage />} />
-          <Route path="Edit/:id" element={<EditBook />} />
-          <Route path="*" element={<NotFound />} />
-        </Route>
-      </>
-    )
-  );
-
-  return <RouterProvider router={router} />;
+const AdminProtectedRoute = () => {
+  const token = localStorage.getItem("adminToken");
+  return token ? <Outlet /> : <Navigate to="/admin/login" replace />;
 };
+export default function App() {
+  return (
+    <BrowserRouter>
+      <Routes>
+        {RoleDELIVERYWORKERS.includes(localStorage.getItem("Role")) && (
+          <Route path="/delivery" element={<DeliveryPage />} />
+        )}
+        {/* === Customer Public Routes === */}
+        <Route element={<UserLayout />}>
+          <Route path="/" element={<UserHome />} />
+          <Route path="/cart" element={<ShoppingCart />} />
+          <Route path="/orders" element={<CustomerOrderPage />} />
+          <Route path="/product/:id" element={<ProductDetails />} />
+        </Route>
 
-export default App;
+        {/* === Customer Auth (No Layout) === */}
+        <Route path="/register" element={<AuthSignup />} />
+        <Route path="/login" element={<UserLogin />} />
+
+        {/* === Admin Public Auth === */}
+        <Route path="/admin/login" element={<AuthLogin />} />
+
+        {/* === Admin Protected Backend Routes === */}
+        <Route element={<AdminProtectedRoute />}>
+          <Route element={<AdminLayout />}>
+            {RoleEmployee.includes(localStorage.getItem("Role")) && (
+              <Route path="/admin/dashboard" element={<Dashboard />} />
+            )}
+
+            {RoleProduct.includes(localStorage.getItem("Role")) && (
+              <>
+                <Route
+                  path="/admin/productslist"
+                  element={<AdminProductList />}
+                />
+                <Route
+                  path="/admin/productsadd"
+                  element={<AdminCreateProduct />}
+                />
+                <Route
+                  path="/admin/productsupdate/:productId"
+                  element={<AdminUpdateProduct />}
+                />
+              </>
+            )}
+
+            {RoleEmployee.includes(localStorage.getItem("Role")) && (
+              <Route path="/admin/employees" element={<EmployeeManagement />} />
+            )}
+            {RoleReviews.includes(localStorage.getItem("Role")) && (
+              <Route path="/admin/reviews" element={<AdminReviewManager />} />
+            )}
+            {RoleCategories.includes(localStorage.getItem("Role")) && (
+              <Route path="/admin/categories" element={<Categories />} />
+            )}
+            {RolePACKAGE.includes(localStorage.getItem("Role")) && (
+              <Route path="/package" element={<OrderPreparePage />} />
+            )}
+            {RoleExpense.includes(localStorage.getItem("Role")) && (
+              <Route path="/expense" element={<ExpenseManagement />} />
+            )}
+          </Route>
+        </Route>
+
+        {/* === Global Fallback Redirect === */}
+        <Route path="*" element={<Navigate to="/" replace />} />
+      </Routes>
+    </BrowserRouter>
+  );
+}

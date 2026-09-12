@@ -1,135 +1,62 @@
-import React, { useState } from "react";
-import ReorderIcon from "@mui/icons-material/Reorder";
-import DashboardIcon from '@mui/icons-material/Dashboard';
-import RateReviewRoundedIcon from '@mui/icons-material/RateReviewRounded';
-import ManageAccountsIcon from '@mui/icons-material/ManageAccounts';
-import { Link } from "react-router-dom";
-import AddIcon from "@mui/icons-material/Add";
-import Avatar from "@mui/material/Avatar";
-import LocalShippingRoundedIcon from '@mui/icons-material/LocalShippingRounded';
-import ListAltIcon from '@mui/icons-material/ListAlt';
-import LogoutIcon from "@mui/icons-material/Logout";
-import PersonIcon from "@mui/icons-material/Person";
-import ManageSearchIcon from '@mui/icons-material/ManageSearch';
-import axios from "axios";
+import React from 'react';
+import { NavLink, useNavigate } from 'react-router-dom';
+import { 
+  PlusCircle, 
+  List, 
+  LogOut, 
+  LayoutDashboard 
+} from 'lucide-react'; // Optional: for clean icons
 
 const AdminSidebar = () => {
-  const [isExpanded, setIsExpanded] = useState(true);
+  const navigate = useNavigate();
 
-  const logoutProcess = async () => {
-    try {
-      const response = await axios.post(
-        "http://localhost:3000/admin/logout",
-        {},
-        { withCredentials: true }
-      );
-
-      alert(response.data.message);
-      window.location.href = "/admin/login";
-    } catch (error) {
-      console.error("Logout failed:", error.response?.data || error.message);
-      alert("Logout failed. Please try again.");
-    }
+  const handleLogout = () => {
+    // 1. Clear your auth tokens here (e.g., localStorage.removeItem('token'))
+    // 2. Redirect to login
+    navigate('/admin/login');
   };
 
+  // Helper function to handle active styling cleanly
+  const linkClass = ({ isActive }) => 
+    `flex items-center space-x-3 px-4 py-3 rounded-lg transition-colors ${
+      isActive 
+        ? 'bg-blue-600 text-white font-medium' 
+        : 'text-gray-300 hover:bg-gray-800 hover:text-white'
+    }`;
+
   return (
-    // d-none d-lg-block => hide on <992px, show only on large screens
-    <div
-      className="sidebar d-none d-lg-block"
-      style={{ width: isExpanded ? "250px" : "70px" }}
-    >
-      {/* Toggle button */}
-      <button className="toggle-btn" onClick={() => setIsExpanded(!isExpanded)}>
-        <ReorderIcon />
-      </button>
+    <aside className="w-64 h-screen bg-gray-900 text-white flex flex-col justify-between p-4 fixed left-0 top-0">
+      {/* Top Section: Brand & Navigation Links */}
+      <div>
+        <div className="flex items-center space-x-2 px-4 py-5 border-b border-gray-800 mb-6">
+          <LayoutDashboard className="h-6 w-6 text-blue-500" />
+          <span className="text-xl font-bold tracking-wider">Admin Panel</span>
+        </div>
 
-      {/* Sidebar items */}
-      <div className="sidebar-items">
-        <Link to="/admin/" className="sidebar-link">
-          <button className="sidebar-btn">
-            <DashboardIcon />
-            <span className={`item-text ${isExpanded ? "visible" : "hidden"}`}>
-              Dashboard
-            </span>
-          </button>
-        </Link>
-        <Link to="/admin/managerbook" className="sidebar-link">
-          <button className="sidebar-btn">
-            <ManageSearchIcon />
-            <span className={`item-text ${isExpanded ? "visible" : "hidden"}`}>
-              {isExpanded && "Manager Book"}
-            </span>
-          </button>
-        </Link>
-        <Link to="/admin/managerusers" className="sidebar-link">
-          <button className="sidebar-btn">
-            <ManageAccountsIcon />
-            <span className={`item-text ${isExpanded ? "visible" : "hidden"}`}>
-              {isExpanded && "Manager Users"}
-            </span>
-          </button>
-        </Link>
-        <Link to="/admin/ordersection" className="sidebar-link">
-          <button className="sidebar-btn">
-            <LocalShippingRoundedIcon />
-            <span className={`item-text ${isExpanded ? "visible" : "hidden"}`}>
-              {isExpanded ? "Order Section" : ""}
-            </span>
-          </button>
-        </Link>
-        <Link to="/admin/managestock" className="sidebar-link">
-          <button className="sidebar-btn">
-            <ListAltIcon />
-            <span className={`item-text ${isExpanded ? "visible" : "hidden"}`}>
-              {isExpanded ? "Manage Stock" : ""}
-            </span>
-          </button>
-        </Link>
-        <Link to="/admin/reviews" className="sidebar-link">
-          <button className="sidebar-btn">
-            <RateReviewRoundedIcon />
-            <span className={`item-text ${isExpanded ? "visible" : "hidden"}`}>
-              {isExpanded ? "Book Review" : ""}
-            </span>
-          </button>
-        </Link>
+        <nav className="space-y-2">
+          <NavLink to="/admin/productslist" className={linkClass}>
+            <List className="h-5 w-5" />
+            <span>Product List</span>
+          </NavLink>
+
+          <NavLink to="/admin/productsadd" className={linkClass}>
+            <PlusCircle className="h-5 w-5" />
+            <span>Add Product</span>
+          </NavLink>
+        </nav>
       </div>
 
-      {/* Bottom section */}
-      <div className="bottom mb-2">
-        <Link to="/admin/newbook" className="sidebar-link">
-          <div
-            className="btn"
-            style={{
-              color: "white",
-              margin: "0 ",
-              padding: "15px",
-              borderRadius: "50%",
-            }}
-          >
-            <AddIcon />
-          </div>
-        </Link>
-
-        <button className="sidebar-btn" id="logoutButton" onClick={logoutProcess}>
-          <LogoutIcon />
-          <span className={`item-text ${isExpanded ? "visible" : "hidden"}`}>
-            Log out
-          </span>
+      {/* Bottom Section: Logout */}
+      <div className="border-t border-gray-800 pt-4">
+        <button 
+          onClick={handleLogout}
+          className="w-full flex items-center space-x-3 px-4 py-3 text-gray-400 hover:bg-red-900/50 hover:text-red-400 rounded-lg transition-colors duration-200"
+        >
+          <LogOut className="h-5 w-5" />
+          <span>Logout</span>
         </button>
-
-        <Link to="/admin/profile" className="sidebar-link" style={{ textDecoration: "none" }}>
-          <button className="sidebar-btn" style={{ padding: "5px" }}>
-            <Avatar sx={{ width: 30, height: 30 }}>
-              <PersonIcon />
-            </Avatar>
-            <span className={`item-text ${isExpanded ? "visible" : "hidden"}`}>
-              Profile
-            </span>
-          </button>
-        </Link>
       </div>
-    </div>
+    </aside>
   );
 };
 
