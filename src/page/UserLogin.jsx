@@ -17,12 +17,12 @@ import {
   Visibility,
   VisibilityOff,
   LockOutlined as LockIcon,
-  MenuBook as BookIcon,
+  Storefront as StorefrontIcon,
 } from "@mui/icons-material";
 import { Link } from "react-router-dom";
 
 export default function UserLogin() {
-  document.title = "User Login - Book Store Management System";
+  document.title = "User Login - shopping world";
 
   const [form, setForm] = useState({ username: "", password: "" });
   const [showPassword, setShowPassword] = useState(false);
@@ -147,10 +147,10 @@ export default function UserLogin() {
                 justifyContent: "center",
               }}
             >
-              <BookIcon sx={{ fontSize: 30 }} />
+              <StorefrontIcon sx={{ fontSize: 30 }} />
             </Box>
             <Typography variant="h5" component="h1" fontWeight="700">
-              Book Store Portal
+              Shopping World
             </Typography>
             <Typography variant="body2" sx={{ opacity: 0.9 }}>
               Sign in to manage your account

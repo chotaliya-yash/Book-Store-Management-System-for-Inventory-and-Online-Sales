@@ -17,7 +17,7 @@ import {
   Visibility,
   VisibilityOff,
   LockOutlined as LockIcon,
-  MenuBook as BookIcon,
+  Storefront as StorefrontIcon,
 } from "@mui/icons-material";
 
 export default function UserLogin() {
@@ -143,10 +143,10 @@ export default function UserLogin() {
                 justifyContent: "center",
               }}
             >
-              <BookIcon sx={{ fontSize: 30 }} />
+              <StorefrontIcon sx={{ fontSize: 30 }} />
             </Box>
             <Typography variant="h5" component="h1" fontWeight="700">
-              Book Store Administration Portal
+              Shopping World Administration Portal
             </Typography>
             <Typography variant="body2" sx={{ opacity: 0.9 }}>
               Sign in to manage your account

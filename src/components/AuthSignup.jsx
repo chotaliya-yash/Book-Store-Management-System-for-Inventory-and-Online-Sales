@@ -18,12 +18,12 @@ import {
 import {
   Visibility,
   VisibilityOff,
-  MenuBook as BookIcon,
+  Storefront as StorefrontIcon,
   Home as HomeIcon,
 } from "@mui/icons-material";
 
 export default function AuthSignup() {
-  document.title = "Register - Book Store Management System";
+  document.title = "Register - shopping world";
 
   const [form, setForm] = useState({
     username: "",
@@ -135,13 +135,13 @@ export default function AuthSignup() {
                 justifyContent: "center",
               }}
             >
-              <BookIcon sx={{ fontSize: 30 }} />
+              <StorefrontIcon sx={{ fontSize: 30 }} />
             </Box>
             <Typography variant="h5" component="h1" fontWeight="700">
               Create Account
             </Typography>
             <Typography variant="body2" sx={{ opacity: 0.9 }}>
-              Join the Book Store Community
+              Welcome to Shopping World and start your shopping journey!
             </Typography>
           </Box>
 

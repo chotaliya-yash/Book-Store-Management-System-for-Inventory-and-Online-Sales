@@ -21,7 +21,7 @@ export default function UserLayout() {
         <div className="w-full space-y-6 d-flex justify-content-between">
           {/* Brand Header */}
           <div className="text-xl font-bold tracking-tight text-blue-600 border-b border-gray-100 pb-2 px-1">
-            🛒 E-Shop Customer
+            🛒 Shopping World
           </div>
 
           {/* User Links */}
